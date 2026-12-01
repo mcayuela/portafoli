@@ -22,10 +22,15 @@ const mimeTypes = {
   '.mp3': 'audio/mpeg'
 };
 
+import { existsSync } from 'node:fs';
+
 /** Resolve request path safely within the repository root. */
 function resolveSafePath(urlPath) {
   const cleanPath = decodeURIComponent(urlPath.split('?')[0]);
-  const relativePath = cleanPath === '/' ? 'index.html' : cleanPath.replace(/^\/+/, '');
+  const defaultEntry = existsSync(path.join(rootDir, 'index.legacy.html'))
+    ? 'index.legacy.html'
+    : 'index.html';
+  const relativePath = cleanPath === '/' ? defaultEntry : cleanPath.replace(/^\/+/, '');
   const fullPath = path.resolve(rootDir, relativePath);
   if (fullPath !== rootDir && !fullPath.startsWith(rootDir + path.sep)) {
     return null;
