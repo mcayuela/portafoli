@@ -1,0 +1,9 @@
+{
+  "name": "portafoli",
+  "version": "2.1.0",
+  "private": true,
+  "description": "Portafoli personal de Marcel Cayuela Dolcet",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs"
+  }
+}
